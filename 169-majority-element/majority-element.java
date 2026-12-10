@@ -1,22 +1,15 @@
 class Solution {
     public int majorityElement(int[] nums) {
 
-        Set<Integer> sack = new HashSet<>();
+        HashMap<Integer, Integer> frequencies = new HashMap<>();
 
-        for(int num : nums){
-            sack.add(num);
-        } 
+       for (int value : nums) {
 
-        for (int item : sack){
-            int count = 0;
+            int updatedFrequency = frequencies.getOrDefault(value, 0) + 1;
+            frequencies.put(value, updatedFrequency);
 
-            for (int num : nums){
-                if (item == num){
-                    count++;
-                }
-            }
-            if( count > nums.length/2){
-                return item;
+            if (updatedFrequency > nums.length/2) {
+                return value;
             }
         }
         
