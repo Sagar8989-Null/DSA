@@ -1,16 +1,17 @@
 class Solution {
     public int maxProduct(int n) {
-        
-        String s = Integer.toString(n);
-        char array[] = s.toCharArray();
 
-        int Product = 1;
+        ArrayList<Integer> list = new ArrayList<>();
 
-        Arrays.sort(array);
+        while (n > 0) {
+            int unit = n % 10;
+            list.add(unit);
+            n = n / 10;
+        }
 
-        Product = Character.getNumericValue(array[array.length-2]) * Character.getNumericValue(array[array.length-1]);
+        Collections.sort(list);
 
-        return Product;
+        return list.get(list.size()-1) * list.get(list.size()-2);
 
     }
 }
