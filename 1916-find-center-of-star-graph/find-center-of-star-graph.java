@@ -1,27 +1,13 @@
 class Solution {
     public int findCenter(int[][] edges) {
 
-        int m = edges.length;
-        int n = edges[0].length;
-
-        HashMap<Integer, Integer> map = new HashMap<>();
-
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-
-                map.put(
-                    edges[i][j],
-                    map.getOrDefault(edges[i][j], 0) + 1
-                );
-            }
+        if (edges[0][0] == edges[1][0] || edges[0][0] == edges[1][1]) {
+            return edges[0][0];
         }
+        return edges[0][1];
 
-        for (int key : map.keySet()) {
-            if (map.get(key) == m) {
-                return key;
-            }
-        }
+        // if it is a Star Graph the center node will be in every subarray so check any two 
+        // since it hash to be in 0th or 1st idx of a subarray apply conditions
 
-        return -1;
     }
 }
